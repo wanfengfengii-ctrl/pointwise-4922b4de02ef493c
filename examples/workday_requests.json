@@ -1,0 +1,22 @@
+[
+  {"operation": "draft", "save_as": "draft", "body": "$fixture.draft"},
+  {"operation": "publish_release", "save_as": "release", "body": "$fixture.publish"},
+  {"operation": "open_round", "save_as": "round", "body": {"round_id": "weekend-am", "release_id": "$release.release_id", "roster_id": "weekend"}},
+  {"operation": "arrive", "save_as": "alice", "body": {"round_id": "$round.round_id", "entry_id": "alice"}},
+  {"operation": "arrive", "save_as": "bob", "body": {"round_id": "$round.round_id", "entry_id": "bob"}},
+  {"operation": "fetch_page", "save_as": "alice_page", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id"}},
+  {"operation": "fetch_page", "save_as": "alice_again", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id"}},
+  {"operation": "fetch_page", "save_as": "bob_page", "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id"}},
+  {"operation": "submit_action", "save_as": "bob_first", "drop_reply": true, "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id", "ticket_id": "$bob_page.ticket.ticket_id", "action_code": "continue", "request_id": "bob-first"}},
+  {"operation": "submit_action", "save_as": "bob_replay", "reopen": true, "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id", "ticket_id": "$bob_page.ticket.ticket_id", "action_code": "continue", "request_id": "bob-first"}},
+  {"operation": "submit_action", "save_as": "alice_loop", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id", "ticket_id": "$alice_page.ticket.ticket_id", "action_code": "repeat", "request_id": "alice-loop"}},
+  {"operation": "fetch_page", "save_as": "bob_next", "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id"}},
+  {"operation": "submit_action", "save_as": "bob_finish", "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id", "ticket_id": "$bob_next.ticket.ticket_id", "action_code": "continue", "request_id": "bob-finish"}},
+  {"operation": "fetch_page", "save_as": "alice_next", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id"}},
+  {"operation": "submit_action", "save_as": "alice_finish", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id", "ticket_id": "$alice_next.ticket.ticket_id", "action_code": "exit", "request_id": "alice-finish"}},
+  {"operation": "fetch_page", "save_as": "alice_terminal", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id"}},
+  {"operation": "depart", "save_as": "alice_departed", "body": {"round_id": "$round.round_id", "visit_id": "$alice.visit_id"}},
+  {"operation": "depart", "save_as": "bob_departed", "body": {"round_id": "$round.round_id", "visit_id": "$bob.visit_id"}},
+  {"operation": "seal_record", "save_as": "sealed", "body": {"round_id": "$round.round_id", "request_id": "morning-seal"}},
+  {"operation": "read_record", "save_as": "history", "reopen": true, "body": {"record_id": "$sealed.record_id"}}
+]

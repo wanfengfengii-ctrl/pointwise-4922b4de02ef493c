@@ -1,0 +1,27 @@
+{
+  "rosters": [{"roster_id": "weekend", "entries": [
+    {"entry_id": "alice", "name": "访客甲"},
+    {"entry_id": "bob", "name": "访客乙"},
+    {"entry_id": "chen", "name": "访客丙"}
+  ]}],
+  "draft": {
+    "draft_id": "meteorite",
+    "prompts": [
+      {"content_id": "P100", "text": "沿凸纹摸到陨石边缘。"},
+      {"content_id": "P101", "text": "比较平面和粗糙的熔壳。"},
+      {"content_id": "P102", "text": "把触读板放回托盘。"}
+    ],
+    "pages": [
+      {"page_id": "A", "content_id": "P100"},
+      {"page_id": "B", "content_id": "P101"},
+      {"page_id": "E", "content_id": "P102"}
+    ],
+    "actions": [
+      {"source_page_id": "A", "code": "repeat", "target_page_id": "A"},
+      {"source_page_id": "A", "code": "continue", "target_page_id": "B"},
+      {"source_page_id": "A", "code": "exit", "target_page_id": "E"},
+      {"source_page_id": "B", "code": "continue", "target_page_id": "E"}
+    ]
+  },
+  "publish": {"draft_id": "meteorite", "entry_page_id": "A", "terminal_page_ids": ["E"]}
+}
