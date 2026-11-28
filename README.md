@@ -14,6 +14,17 @@ python3 -B -m tests.test_workday
 
 第一条命令开启监听 `127.0.0.1` 的服务。后两条命令各自启动测试用 HTTP 主机并使用临时库。全套回归包含实交提交后扣回包、重开复领，以及 SQLite 首执写入失败后回滚。演示按 `examples/workday_requests.json` 处理实际请求，核对独立手算的结果后输出实测场景。样例中的 `$名称.字段` 引用先前返回值，`$fixture` 引用 `examples/fixed_route.json`。
 
+## 出口交接
+
+指定出口的收板放行与后轮登记见 `EXIT_HANDOFF.md`。两端各自独立启动、各用一份 SQLite，均监听 `127.0.0.1`：
+
+```sh
+python3 -B -m desk.http --db guide.sqlite3 --rosters examples/fixed_route.json --port 8080
+python3 -B -m board.http --db exit.sqlite3 --exit-id north --port 8081
+```
+
+导览端 `--exits` 与出口端 `--exits` 可选，指向同一份 `{"exits": {"north": "共享密钥"}}` JSON；未配置时按 `exit_id` 派生默认密钥，两端一致即可离线验单。两端都可停掉对端后重开同一库继续办理。断联收板、凭据到场和按卷查回的实测见 `python3 -B -m tests.exit_demo`。
+
 ## 工作日
 
 1. 值班主机从名单文件导入周末班。名单可用于不同导览轮。

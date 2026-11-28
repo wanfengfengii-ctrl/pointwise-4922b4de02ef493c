@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from attendance.status import list_activity_visits
 from desk.issue import find_pending_ticket
+from desk.pairing import load_prior_pair
 from desk.rounds import load_round, read_journey_position
 from release.readback import load_release, lookup_frozen_page
 
@@ -14,6 +15,7 @@ class CloseCoverage:
 def check_close_coverage(db, round_id):
     guide_round = load_round(db, round_id)
     release = load_release(db, guide_round.release_id)
+    paired_prior = load_prior_pair(db, round_id) is not None
     blockers = []
     for visit in list_activity_visits(db, round_id):
         position = read_journey_position(db, guide_round, visit.visit_id)
@@ -21,6 +23,8 @@ def check_close_coverage(db, round_id):
         reasons = []
         if not visit.departed:
             reasons.append('awaiting_departure')
+        elif paired_prior and visit.exit_id is None:
+            reasons.append('awaiting_exit_release')
         if not page.finished:
             reasons.append('route_unfinished')
         if find_pending_ticket(db, round_id, visit.visit_id) is not None:

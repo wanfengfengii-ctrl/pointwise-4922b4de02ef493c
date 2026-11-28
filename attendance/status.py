@@ -10,6 +10,9 @@ class VisitStatus:
     entry_id: str
     departure_release_id: int | None
     departure_page_id: str | None
+    exit_id: str | None = None
+    exit_request_id: str | None = None
+    exit_ticket_digest: str | None = None
 
     @property
     def departed(self):
@@ -19,6 +22,10 @@ class VisitStatus:
         departure = None
         if self.departed:
             departure = {'release_id': self.departure_release_id, 'page_id': self.departure_page_id}
+            if self.exit_id is not None:
+                departure['exit_id'] = self.exit_id
+            if self.exit_request_id is not None:
+                departure['exit_request_id'] = self.exit_request_id
         return {'visit_id': self.visit_id, 'round_id': self.round_id, 'entry_id': self.entry_id,
                 'departed': self.departed, 'departure': departure}
 
